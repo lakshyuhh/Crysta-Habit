@@ -1,0 +1,83 @@
+/* Monochrome glass theme and motion. Delete this file's import to undo the styling. */
+.app-shell.dark { --app-bg: radial-gradient(circle at 0 18%, #4a4a4a 0, transparent 34%), radial-gradient(circle at 100% 70%, #3a3a3a 0, transparent 36%), #0a0a0a;
+  --panel-bg: rgba(255,255,255,.05); --card-bg: rgba(255,255,255,.07); --row-bg: rgba(255,255,255,.07); --field-bg: rgba(255,255,255,.06);
+  --input-bg: rgba(255,255,255,.06); --tab-bg: rgba(255,255,255,.06); --panel-strong: rgba(24,24,24,.96); --line: rgba(255,255,255,.17);
+  --text: #f5f5f5; --muted: #b4b4b4; --blue: #f5f5f5; --blue-strong: #fff; --soft: rgba(255,255,255,.12); }
+.app-shell.light { --app-bg: #f4f4f2; --card-bg: #fff; --row-bg: #fff; --line: #d6d6d3; --text: #111; --muted: #555; --blue: #111; --blue-strong: #111; --soft: #ececea; }
+.app-shell .dashboard-panel, .app-shell .content-panel, .app-shell .metric-card, .app-shell .mobile-bottom-nav { backdrop-filter: blur(20px); border-radius: 26px; }
+.top-more { display: none; }
+@media (max-width: 700px) {
+  .app-shell .desktop-more-wrap { display: none; }
+  .app-shell .top-more { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--tab-bg); color: var(--text); }
+  .app-shell .main-content { padding-inline: 12px; }
+  .app-shell .dashboard-panel, .app-shell .content-panel { padding: 16px; }
+  .app-shell .date-navigation { flex-wrap: wrap; gap: 8px; }
+  .app-shell .date-nav-button { white-space: nowrap; min-height: 44px; }
+  .app-shell .mobile-nav-item { min-height: 56px; border-radius: 20px; }
+}
+.app-shell .mobile-nav-item.active, .app-shell .nav-pill.active { background: var(--text); color: var(--bg-0); }
+.app-shell button { transition: transform .15s, background-color .2s, color .2s; }
+.app-shell button:active { transform: scale(.96); }
+.main-content > * { animation: page-in .24s ease-out; }
+.mobile-more-menu { animation: sheet-in .24s cubic-bezier(.2,.8,.2,1); }
+.check-toggle svg, .daily-crystal.celebrating { animation: tick-in .3s ease-out; }
+.bar-fill { transform-origin: bottom; animation: bar-in .4s ease-out; }
+@keyframes page-in { from { opacity: 0; translate: 18px 0; } }
+@keyframes sheet-in { from { opacity: 0; translate: 0 40px; } }
+@keyframes tick-in { from { scale: .5; opacity: 0; } }
+@keyframes bar-in { from { scale: 1 0; } }
+@media (prefers-reduced-motion: reduce) { .main-content > *, .mobile-more-menu, .check-toggle svg, .daily-crystal.celebrating, .bar-fill { animation: none; } }
+
+/* Today */
+.app-shell .date-picker-row { flex-direction: column; align-items: stretch; gap: 14px; }
+.app-shell .date-navigation { display: grid; grid-template-columns: 48px minmax(0,1fr) 48px; gap: 10px; width: 100%; }
+.app-shell .date-navigation .date-nav-button { font-size: 0; padding: 0; height: 48px; border-radius: 50%; }
+.date-navigation .date-nav-button::before { content: '‹'; font-size: 26px; }
+.date-navigation .date-nav-button:last-child::before { content: '›'; }
+.app-shell .date-navigation .date-input { width: 100%; min-width: 0; height: 48px; text-align: center; }
+.app-shell .today-progress-layout { display: block; }
+.app-shell .stat-grid.small-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat-grid.small-grid > :first-child { grid-column: 1 / -1; }
+.day-bar { height: 8px; border-radius: 4px; background: var(--soft); overflow: hidden; margin-top: 8px; }
+.day-bar i { display: block; height: 100%; background: var(--text); transition: width .4s; }
+/* Weekly */
+.week-list { display: grid; gap: 12px; margin-top: 16px; }
+.week-card { border: 1px solid var(--line); background: var(--card-bg); border-radius: 22px; padding: 14px; }
+.week-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.week-card h3 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.week-days { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 4px; }
+.week-day { height: 58px; padding: 0; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.week-day span { font-size: 11px; }
+.week-day.checked { background: var(--text); color: var(--bg-0); }
+.week-day:disabled { opacity: .3; border-style: dashed; }
+/* Progress */
+.app-shell .analysis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.app-shell .analysis-graphs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 12px; }
+.app-shell .analysis-graph-card { border: 1px solid var(--line); background: var(--card-bg); border-radius: 22px; padding: 16px; min-width: 0; }
+.line-graph { width: 100%; height: auto; margin-top: 8px; }
+.line-graph polyline { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.line-graph circle { fill: var(--text); }
+.line-graph .grid-line { stroke: var(--line); stroke-dasharray: 3 5; fill: none; }
+.graph-range { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+/* Menu opens under its button at the top */
+.menu-backdrop { position: fixed; inset: 0; z-index: 85; }
+.app-shell .mobile-more-menu { position: fixed; top: 84px; bottom: auto; right: 12px; z-index: 90; transform-origin: top right; }
+.mobile-more-menu { animation-name: menu-in; }
+@keyframes menu-in { from { opacity: 0; scale: .9; translate: 0 -8px; } }
+.dialog-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.65); display: grid; place-items: center; padding: 24px; }
+.remove-dialog { width: min(340px,100%); display: grid; gap: 10px; padding: 20px; border-radius: 24px; border: 1px solid var(--line); background: var(--panel-strong); color: var(--text); }
+.remove-dialog h3, .remove-dialog p { margin: 0; }
+.remove-dialog button { min-height: 46px; border-radius: 23px; border: 1px solid var(--line); background: transparent; color: var(--text); font-weight: 700; }
+.app-shell .remove-dialog .danger { color: #ff6b6b; border-color: #ff6b6b; }
+.app-shell.light .remove-dialog .danger { color: #b42318; border-color: #b42318; }
+.archived-habit-row { flex-wrap: wrap; gap: 8px; }
+
+/* Light glass: frosted white panes over soft grey light */
+.app-shell.light { --app-bg: radial-gradient(circle at 0 16%, #b0b0b0 0, transparent 40%), radial-gradient(circle at 100% 46%, #bcbcbc 0, transparent 38%), radial-gradient(circle at 20% 90%, #c9c9c9 0, transparent 34%), #efefed;
+  --card-bg: rgba(255,255,255,.45); --row-bg: rgba(255,255,255,.5); --field-bg: rgba(255,255,255,.5); --input-bg: rgba(255,255,255,.65); --tab-bg: rgba(255,255,255,.55); --line: rgba(17,17,17,.12); }
+.app-shell.light .dashboard-panel, .app-shell.light .content-panel, .app-shell.light .mobile-bottom-nav, .app-shell.light .tab-nav, .app-shell.light .theme-toggle, .app-shell.light .top-more {
+  background: linear-gradient(145deg, rgba(255,255,255,.55), rgba(255,255,255,.24)); border: 1px solid rgba(255,255,255,.9);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(17,17,17,.05), 0 10px 30px rgba(17,17,17,.09); backdrop-filter: blur(22px) saturate(1.2); }
+.app-shell.light .panel-box, .app-shell.light .metric-card, .app-shell.light .date-picker-row, .app-shell.light .goal-card, .app-shell.light .note-picker, .app-shell.light .note-editor, .app-shell.light .goal-form-panel, .app-shell.light .reminder-item, .app-shell.light .chart-card, .app-shell.light .marker-row, .app-shell.light .note-reminder-card, .app-shell.light .week-card, .app-shell.light .analysis-graph-card {
+  background: var(--card-bg); border-color: rgba(255,255,255,.95); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(17,17,17,.07); }
+.app-shell.light .mobile-bottom-nav { background: rgba(255,255,255,.72); }

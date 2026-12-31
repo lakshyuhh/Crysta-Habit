@@ -1,0 +1,115 @@
+.app-shell.dark { --on-text: #0a0a0a; }
+.app-shell.light { --on-text: #fff; }
+
+.category-select { border: 0; padding: 0; margin: 0; min-width: 0; width: 100%; }
+.category-select legend { font-size: .8rem; color: var(--muted); margin-bottom: 6px; }
+.category-track { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 24px; background: var(--input-bg); }
+.category-track label { flex: 1 1 auto; position: relative; }
+.category-track input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.category-track span { display: grid; place-items: center; min-height: 40px; padding: 0 14px; border-radius: 20px; font-weight: 700; color: var(--muted); white-space: nowrap; pointer-events: none; transition: background-color .2s, color .2s; }
+.category-track input:checked + span { background: var(--text); color: var(--on-text); animation: pop .25s ease-out; }
+.category-track input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.app-shell .trash-link, .trash-list button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; }
+.app-shell .danger-action { color: var(--danger); border-color: var(--danger); }
+.trash-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.trash-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 22px; background: var(--card-bg); animation: rise .25s ease-out; }
+.trash-name { flex: 1 1 180px; display: grid; min-width: 0; overflow-wrap: anywhere; }
+.trash-name small { color: var(--muted); }
+.trash-empty { display: grid; justify-items: center; gap: 10px; padding: 40px 16px; color: var(--muted); text-align: center; }
+.trash-empty svg { width: 40px; height: 40px; }
+
+.help-item { border-bottom: 1px solid var(--line); padding: 4px 0; }
+.help-item summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+.help-item p { color: var(--muted); padding-bottom: 12px; }
+.help-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.help-actions > * { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; }
+
+.backup-path { overflow-wrap: anywhere; }
+.app-shell .remove-dialog .primary { background: var(--text); color: var(--on-text); }
+.remove-dialog { animation: pop .22s ease-out; }
+.app-shell .desktop-more-menu { animation: rise .18s ease-out; }
+input[type="checkbox"]:checked, .star-button.active svg { animation: pop .25s ease-out; }
+
+.tap-ripple { position: fixed; z-index: 200; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; border: 2px solid #8a8a8a; pointer-events: none; animation: ripple .45s ease-out forwards; }
+
+@keyframes pop { 50% { scale: 1.07; } }
+@keyframes rise { from { opacity: 0; translate: 0 8px; } }
+@keyframes ripple { from { scale: .2; opacity: .8; } to { scale: 1.3; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .category-track span, .trash-list li, .remove-dialog, .app-shell .desktop-more-menu, input[type="checkbox"]:checked, .star-button.active svg { animation: none !important; }
+}
+
+/* Keep the add forms inside narrow screens. */
+.app-shell .goal-form-panel, .app-shell .goal-form, .app-shell .goal-form > * { min-width: 0; max-width: 100%; }
+.app-shell .goal-form { grid-template-columns: minmax(0, 1fr); }
+.app-shell .goal-form .weekday-picker { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; width: 100%; }
+.app-shell .goal-form .weekday-option, .app-shell .goal-form .weekday-option span { min-width: 0; padding-inline: 0; justify-content: center; text-align: center; }
+.app-shell .category-track { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.8fr); }
+.app-shell .category-track span { padding: 0 2px; font-size: .85rem; }
+.app-shell .goal-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.app-shell .goal-card, .app-shell .goal-card > *, .app-shell .habit-schedule-controls > * { min-width: 0; max-width: 100%; }
+.app-shell .goal-card .weekday-picker { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; width: 100%; }
+.app-shell .goal-card .weekday-option, .app-shell .goal-card .weekday-option span { min-width: 0; padding-inline: 0; justify-content: center; text-align: center; }
+
+/* Themed dialogs */
+.crysta-dialog { z-index: 150; }
+.crysta-dialog .remove-dialog { text-align: center; }
+.crysta-dialog .remove-dialog h3 { font-size: 1.15rem; }
+.crysta-dialog .remove-dialog p { color: var(--muted); margin-bottom: 6px; overflow-wrap: anywhere; }
+
+/* Smaller type on the Progress page */
+.app-shell .analysis-grid .metric-card { padding: 12px 14px; min-height: 0; border-radius: 20px; }
+.app-shell .analysis-grid .metric-card span { font-size: .68rem; letter-spacing: .03em; line-height: 1.35; }
+.app-shell .analysis-grid .metric-card strong { font-size: 1.25rem; line-height: 1.25; letter-spacing: -.02em; margin-top: 4px; overflow-wrap: anywhere; }
+
+/* Tagline under the name */
+.app-shell .brand-copy p { max-width: 230px; letter-spacing: .08em; line-height: 1.4; }
+
+/* Pull to refresh */
+/* Only on html: body is its own scroll box here, and containing it there stops the page from scrolling. */
+html { overscroll-behavior-y: contain; }
+.pull-crystal { position: fixed; top: -84px; left: 50%; translate: -50% 0; z-index: 140; display: grid; justify-items: center; gap: 2px; width: 150px; padding: 8px; border-radius: 22px; background: rgba(16,16,16,.92); border: 1px solid rgba(255,255,255,.18); color: #f5f5f5; font-size: .7rem; pointer-events: none; opacity: 0; transition: translate .25s, opacity .25s; }
+.pull-crystal.pulling { opacity: 1; transition: none; }
+.pull-crystal.refreshing { opacity: 1; }
+.pull-crystal svg { width: 40px; height: 40px; overflow: visible; fill: currentColor; }
+.pull-crystal polygon { opacity: var(--pull, 0); }
+.pull-crystal polygon:nth-child(1) { translate: 0 calc((1 - var(--pull, 0)) * -34px); }
+.pull-crystal polygon:nth-child(2) { opacity: calc(var(--pull, 0) * .65); translate: calc((1 - var(--pull, 0)) * -40px) 0; }
+.pull-crystal polygon:nth-child(3) { opacity: calc(var(--pull, 0) * .4); translate: calc((1 - var(--pull, 0)) * 40px) 0; }
+.pull-crystal.ready svg { filter: drop-shadow(0 0 8px rgba(255,255,255,.9)); }
+.pull-crystal.refreshing polygon { animation: shimmer .5s ease-in-out infinite alternate; }
+.pull-crystal.refreshing polygon:nth-child(2) { animation-delay: .12s; }
+.pull-crystal.refreshing polygon:nth-child(3) { animation-delay: .24s; }
+@keyframes shimmer { to { opacity: .15; translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { .pull-crystal polygon { animation: none !important; translate: none !important; } }
+
+/* No blue flash on tap. Keyboard users still get the focus outline. */
+* { -webkit-tap-highlight-color: transparent; }
+button, summary, label { -webkit-user-select: none; user-select: none; }
+
+/* Page change: the new page comes into focus, like looking through a crystal */
+.main-content > * { animation: page-focus .32s cubic-bezier(.2,.8,.2,1); }
+@keyframes page-focus { from { opacity: 0; translate: 0 14px; scale: .985; filter: blur(6px); } }
+
+/* Press: controls sink slightly, then spring back */
+.app-shell button { transition: scale .25s cubic-bezier(.3,1.8,.5,1), background-color .25s, color .25s, border-color .25s; }
+.app-shell button:active { transform: none; scale: .94; transition-duration: .08s; }
+
+.app-shell.dark .mobile-more-menu, .app-shell.dark .desktop-more-menu { background: #161616; }
+
+/* Bottom bar: one pill that slides between tabs */
+@media (max-width: 700px) {
+  .app-shell .mobile-bottom-nav { gap: 0; }
+  .app-shell .mobile-bottom-nav::before { content: ''; position: absolute; top: .35rem; left: max(.25rem, env(safe-area-inset-left)); width: calc((100% - max(.25rem, env(safe-area-inset-left)) - max(.25rem, env(safe-area-inset-right))) / 4); height: 56px; border-radius: 20px; background: var(--text); opacity: 0; transition: translate .38s cubic-bezier(.3,1.35,.5,1), opacity .2s; }
+  .app-shell[data-tab="dashboard"] .mobile-bottom-nav::before { opacity: 1; translate: 0; }
+  .app-shell[data-tab="habits"] .mobile-bottom-nav::before { opacity: 1; translate: 100% 0; }
+  .app-shell[data-tab="goals"] .mobile-bottom-nav::before { opacity: 1; translate: 200% 0; }
+  .app-shell[data-tab="analysis"] .mobile-bottom-nav::before { opacity: 1; translate: 300% 0; }
+  .app-shell .mobile-bottom-nav .mobile-nav-item { position: relative; z-index: 1; }
+  .app-shell .mobile-bottom-nav .mobile-nav-item.active { background: transparent; color: var(--on-text); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-content > * { animation: none; }
+  .app-shell .mobile-bottom-nav::before, .app-shell button { transition: none; }
+}

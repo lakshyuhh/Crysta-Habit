@@ -1,0 +1,30 @@
+{
+  "name": "Crysta",
+  "short_name": "Crysta",
+  "description": "Cutting through daily noise so your routine feels crystal clear.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#e4eaf4",
+  "theme_color": "#1d5fbf",
+  "icons": [
+    {
+      "src": "/crystal-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/crystal-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/crystal-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
