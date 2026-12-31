@@ -1,16 +1,29 @@
-# React + Vite
+# Crysta — Habit Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A clean, cross-platform habit tracking application for Web and Android built with **React**, **Vite**, **Tailwind CSS**, and **Capacitor**.
 
-Currently, two official plugins are available:
+**Live App:** https://crystahabit.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- **Daily Habit Tracking:** Create, organize, and track daily habits with category support.
+- **Smart Reminders:** Local notifications for daily check-ins and habit reminders.
+- **Backup & Restore:** Export and import your habit data as JSON backups, plus a Trash view for recovering deleted habits.
+- **Custom Themes:** Switch themes seamlessly with responsive mobile-first UI and pull-to-refresh.
+- **Cross-Platform:** Runs as a web app / PWA and packages natively for Android via Capacitor.
 
-## React Compiler
+## Tech Stack
+- **Frontend:** React, Vite, Tailwind CSS, Lucide Icons
+- **Mobile:** Capacitor (Android, Local Notifications, Filesystem, Preferences, Share)
+- **Testing & Linting:** Vitest, Oxlint
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting Started
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+To build for production or sync with Android:
+```bash
+npm run build
+npm run android:sync
+```
